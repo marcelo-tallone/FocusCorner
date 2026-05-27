@@ -23,7 +23,7 @@ struct SettingsView: View {
             taskList
         }
         .padding(16)
-        .frame(width: 420, height: 520, alignment: .topLeading)
+        .frame(width: 560, height: 560, alignment: .topLeading)
     }
 
     private var header: some View {
@@ -144,41 +144,61 @@ struct TaskEditor: View {
                 TextField("Nombre", text: $task.title)
                     .textFieldStyle(.roundedBorder)
 
+                Text("Activa")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
                 Toggle("", isOn: $task.isEnabled)
                     .toggleStyle(.switch)
                     .labelsHidden()
             }
 
-            HStack {
-                Picker("Horas", selection: durationHoursBinding) {
-                    ForEach(0...12, id: \.self) { hour in
-                        Text("\(hour) h").tag(hour)
-                    }
-                }
-                .frame(width: 96)
+            HStack(alignment: .top, spacing: 18) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Duracion")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
 
-                Picker("Min", selection: durationMinutesBinding) {
-                    ForEach([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55], id: \.self) { minute in
-                        Text("\(minute) min").tag(minute)
+                    HStack(spacing: 8) {
+                        Picker("Horas", selection: durationHoursBinding) {
+                            ForEach(0...12, id: \.self) { hour in
+                                Text("\(hour) h").tag(hour)
+                            }
+                        }
+                        .frame(width: 100)
+
+                        Picker("Min", selection: durationMinutesBinding) {
+                            ForEach([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55], id: \.self) { minute in
+                                Text("\(minute) min").tag(minute)
+                            }
+                        }
+                        .frame(width: 118)
                     }
                 }
-                .frame(width: 112)
+
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Inicio")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+
+                    HStack(spacing: 8) {
+                        Picker("Hora", selection: $task.hour) {
+                            ForEach(0..<24, id: \.self) { hour in
+                                Text(String(format: "%02d", hour)).tag(hour)
+                            }
+                        }
+                        .frame(width: 86)
+
+                        Picker("Min", selection: $task.minute) {
+                            ForEach(0..<60, id: \.self) { minute in
+                                Text(String(format: "%02d", minute)).tag(minute)
+                            }
+                        }
+                        .frame(width: 86)
+                    }
+                }
 
                 Spacer()
-
-                Picker("Hora", selection: $task.hour) {
-                    ForEach(0..<24, id: \.self) { hour in
-                        Text(String(format: "%02d", hour)).tag(hour)
-                    }
-                }
-                .frame(width: 86)
-
-                Picker("Min", selection: $task.minute) {
-                    ForEach(0..<60, id: \.self) { minute in
-                        Text(String(format: "%02d", minute)).tag(minute)
-                    }
-                }
-                .frame(width: 86)
             }
 
             HStack(spacing: 8) {

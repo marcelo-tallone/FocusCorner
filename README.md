@@ -1,67 +1,67 @@
 # FocusCorner
 
-FocusCorner is a small macOS menu bar app for time-boxed work sessions. It shows a large white countdown timer in the top-right corner and can start tasks manually or from a weekly schedule.
+Aplicacion de barra de menu para macOS pensada para trabajar por bloques de tiempo. Permite programar tareas por dia y horario, iniciar sesiones manuales y ver una cuenta regresiva flotante sobre todas las ventanas.
 
-## Run
+## Caracteristicas
 
-```sh
-swift run
-```
+- Icono `FC` en la barra de menu.
+- Reloj flotante con cuenta regresiva.
+- Overlay siempre visible sobre ventanas, Spaces y pantallas completas.
+- Posicion del reloj ajustable arrastrando con el mouse.
+- Tareas con nombre, color, duracion, hora de inicio y dias de repeticion.
+- Inicio manual, pausa, reanudar y detener.
+- Apertura automatica al iniciar sesion.
+- Persistencia local con `UserDefaults`.
+- Notificacion y sonido al finalizar una tarea.
 
-The app appears as a timer icon in the macOS menu bar.
+## Uso
 
-## Build
+La app se maneja desde el item `FC` en la barra de menu. No aparece en el Dock porque esta pensada para correr en segundo plano.
 
-```sh
-swift build
-```
-
-To create a local `.app` bundle:
-
-```sh
-sh scripts/build-app.sh
-```
-
-The generated app is written to:
-
-```sh
-.build/FocusCorner.app
-```
-
-To build and open the app:
-
-```sh
-sh scripts/run-app.sh
-```
-
-FocusCorner is a menu bar app. It does not appear in the Dock. Look for the `FC` timer item in the top menu bar.
-
-## Install
-
-To install FocusCorner in `/Applications` and open it:
+Para instalarla en `/Applications` y abrirla:
 
 ```sh
 sh scripts/install-app.sh
 ```
 
-The installer closes any running FocusCorner process before replacing the app, then opens `/Applications/FocusCorner.app`.
+El instalador cierra cualquier instancia previa, reemplaza la app instalada y abre:
 
-Inside the menu bar popover, enable `Abrir al iniciar sesion` so macOS starts FocusCorner automatically after login.
+```sh
+/Applications/FocusCorner.app
+```
 
-## Current features
+Dentro del menu de `FC`, activar `Abrir al iniciar sesion` para que macOS la abra automaticamente al prender la maquina.
 
-- Menu bar control.
-- Floating countdown overlay in the upper-right corner.
-- Overlay joins all Spaces and full-screen contexts.
-- Manual start/stop for tasks.
-- Pause/resume for the active timer.
-- Per-task timer color.
-- Duration picker with hours and minutes.
-- Simple weekly schedule by weekday and time.
-- UserDefaults persistence.
-- Launch-at-login toggle.
-- Notification and sound when a task finishes.
+## Desarrollo
 
-## Notes
+Ejecutar desde SwiftPM:
 
-This first version is intentionally simple. The next useful additions are a richer weekly editor, better visual preferences for the overlay, and a signed `.app` bundle.
+```sh
+swift run
+```
+
+Compilar:
+
+```sh
+swift build
+```
+
+Crear un bundle `.app` local:
+
+```sh
+sh scripts/build-app.sh
+```
+
+El bundle se genera en:
+
+```sh
+.build/FocusCorner.app
+```
+
+## Estado
+
+La version actual es simple y funcional. Proximos pasos razonables:
+
+- editor semanal mas comodo
+- preferencias visuales para tamano/opacidad del overlay
+- firma local o distribucion formal de la app

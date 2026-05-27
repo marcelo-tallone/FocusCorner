@@ -29,7 +29,7 @@ final class MenuBarController: NSObject {
 
     private func configurePopover() {
         popover.behavior = .transient
-        popover.contentSize = NSSize(width: 420, height: 520)
+        popover.contentSize = NSSize(width: 560, height: 560)
         popover.contentViewController = NSHostingController(
             rootView: SettingsView(
                 store: store,
