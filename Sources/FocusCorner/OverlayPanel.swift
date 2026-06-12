@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 final class OverlayPanel: NSPanel {
@@ -6,6 +7,7 @@ final class OverlayPanel: NSPanel {
     private let positionYKey = "focuscorner.overlay.origin.y"
     private var dragStartMouseLocation: NSPoint?
     private var dragStartOrigin: NSPoint?
+    private var cancellables = Set<AnyCancellable>()
 
     init(engine: TimerEngine) {
         let frame = NSRect(x: 0, y: 0, width: 250, height: 104)
@@ -20,7 +22,7 @@ final class OverlayPanel: NSPanel {
         isOpaque = false
         backgroundColor = .clear
         hasShadow = false
-        ignoresMouseEvents = false
+        ignoresMouseEvents = true
         level = .screenSaver
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
 
@@ -29,6 +31,8 @@ final class OverlayPanel: NSPanel {
         )
         orderFrontRegardless()
         restoreSavedPositionOrUseDefault()
+        updateMouseEventHandling(isRunning: engine.isRunning)
+        observeTimerState(engine)
 
         NotificationCenter.default.addObserver(
             self,
@@ -40,6 +44,20 @@ final class OverlayPanel: NSPanel {
 
     @objc private func screenParametersChanged() {
         keepVisibleOnCurrentScreen()
+    }
+
+    private func observeTimerState(_ engine: TimerEngine) {
+        engine.$isRunning
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] isRunning in
+                self?.updateMouseEventHandling(isRunning: isRunning)
+            }
+            .store(in: &cancellables)
+    }
+
+    private func updateMouseEventHandling(isRunning: Bool) {
+        ignoresMouseEvents = isRunning == false
     }
 
     private func restoreSavedPositionOrUseDefault() {
